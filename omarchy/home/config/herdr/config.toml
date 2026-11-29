@@ -19,7 +19,7 @@ surface_dim = "black"
 new_cwd = "follow"
 
 [keys]
-prefix = "ctrl+space"
+prefix = "ctrl+a"
 
 # Config and help
 reload_config = "prefix+q"
@@ -43,12 +43,6 @@ focus_pane_right = "ctrl+alt+right"
 
 resize_mode = ["prefix+ctrl+left", "prefix+ctrl+down", "prefix+ctrl+up", "prefix+ctrl+right"]
 
-# Like resize-pane on C-M-S-arrows
-resize_pane_left = "ctrl+alt+shift+left"
-resize_pane_down = "ctrl+alt+shift+down"
-resize_pane_up = "ctrl+alt+shift+up"
-resize_pane_right = "ctrl+alt+shift+right"
-
 # No tmux equivalent; herdr's default prefix+shift+p is taken by previous session
 rename_pane = "prefix+shift+o"
 
@@ -70,6 +64,33 @@ rename_workspace = "prefix+shift+r"
 close_workspace = "prefix+shift+k"
 previous_workspace = ["prefix+shift+p", "alt+up"]
 next_workspace = ["prefix+shift+n", "alt+down"]
+
+# Like resize-pane on C-M-S-arrows, but with smaller steps. Herdr's built-in
+# resize step is a fixed 5% of the split; --amount is also a split ratio, so
+# 0.01 is about 3 columns on a 270-column split.
+[[keys.command]]
+key = "ctrl+alt+shift+left"
+type = "shell"
+command = "herdr pane resize --direction left --amount 0.01 --pane \"$HERDR_ACTIVE_PANE_ID\""
+description = "resize pane left"
+
+[[keys.command]]
+key = "ctrl+alt+shift+right"
+type = "shell"
+command = "herdr pane resize --direction right --amount 0.01 --pane \"$HERDR_ACTIVE_PANE_ID\""
+description = "resize pane right"
+
+[[keys.command]]
+key = "ctrl+alt+shift+up"
+type = "shell"
+command = "herdr pane resize --direction up --amount 0.02 --pane \"$HERDR_ACTIVE_PANE_ID\""
+description = "resize pane up"
+
+[[keys.command]]
+key = "ctrl+alt+shift+down"
+type = "shell"
+command = "herdr pane resize --direction down --amount 0.02 --pane \"$HERDR_ACTIVE_PANE_ID\""
+description = "resize pane down"
 
 [ui]
 accent = "blue"
