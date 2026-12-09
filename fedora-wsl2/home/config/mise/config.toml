@@ -13,7 +13,8 @@ lazygit = "latest"
 markdownlint-cli2 = "latest"
 neovim = "latest"
 node = "latest"
-opencode = { version = "latest", allow_builds = ["@opencode/cli"], minimum_release_age = "0s" }
+opencode = { version = "latest", minimum_release_age = "0s" }
+pi = { version = "latest", minimum_release_age = "0s" }
 pnpm = "latest"
 prettier = "latest"
 python = "latest"

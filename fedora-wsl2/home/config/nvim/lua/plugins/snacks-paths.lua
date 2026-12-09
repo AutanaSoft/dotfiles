@@ -9,7 +9,7 @@ return {
   {
     'folke/snacks.nvim',
     opts = {
-      bigfile = { line_length = 4000 },
+      bigfile = { line_length = 10000 },
       picker = {
         sources = {
           files = {
