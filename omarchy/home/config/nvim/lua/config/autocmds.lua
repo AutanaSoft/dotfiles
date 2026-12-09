@@ -16,3 +16,11 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.wrap = false
   end,
 })
+
+------------------------------------------------------------------------------
+-- :ToTemplate: pasa el string '...' de la línea actual a template literal
+-- (solo convierte \n; no protege backticks ni ${)
+------------------------------------------------------------------------------
+vim.api.nvim_create_user_command("ToTemplate", [[s/'\(.*\)'/`\1`/e | s/\\n/\r/ge]], {})
+
+vim.keymap.set("n", "<leader>cT", "<cmd>ToTemplate<cr>", { desc = "String a template literal" })
