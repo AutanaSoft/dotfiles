@@ -29,14 +29,17 @@ Reload the shell and verify with `sudo -K && sudo true`.
 
 ## Personal fstab
 
-The personal `fstab` lives in the repo at [`omarchy/etc/fstab`](../omarchy/etc/fstab). Edit it there, then apply on the
-host:
+The personal `fstab` lives in the repo at [`omarchy/etc/fstab`](../omarchy/etc/fstab). It holds only the user data
+partitions, so never install it over `/etc/fstab`: that would drop the system entries (`/`, `/home`, `/boot`, swap).
+Edit it there, then add its entries to the host's `/etc/fstab`:
 
 ```bash
-# 1. Install from the repo
-sudo install -m 644 omarchy/etc/fstab /etc/fstab
+# 1. Back up, then add the repo entries (skip any line already present on the host)
+sudo cp /etc/fstab /etc/fstab.bak
+grep '^UUID=' omarchy/etc/fstab | sudo tee -a /etc/fstab
 
-# 2. Reload systemd
+# 2. Check the result, then reload systemd
+sudo findmnt --verify
 sudo systemctl daemon-reload
 
 # 3. Mount everything
@@ -44,6 +47,12 @@ sudo mount -a
 ```
 
 Use `nofail` for any drive that may be detached, so a missing disk does not block boot.
+
+Use `x-gvfs-trash` on every entry. These partitions are separate mounts from the home trash, and GLib treats fstab
+mounts as system-internal: without the option, deleting a file in Folio (or `gio trash`) fails with "Copy
+(reflink/clone) between mounts is not supported". With it, deleted files go to `<mount>/.Trash-1000` and show in Folio's
+Trash. To add it to existing entries without reinstalling, edit `/etc/fstab` and remount each folder with
+`sudo mount -o remount ~/<Folder>`. Upstream report: https://github.com/omacom/folio/issues/408
 
 ## SSH
 
