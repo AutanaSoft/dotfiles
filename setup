@@ -42,7 +42,7 @@ Options:
   --help, -h         Show this help.
 
 Omarchy services:
-  --services configures keyd and the WireGuard boot drop-in.
+  --services configures the WireGuard boot drop-in.
   It enables wg-quick@wg0 only when /etc/wireguard/wg0.conf is a safe regular file;
   it never starts or restarts the VPN. Run --deps for required tools.
 
@@ -151,7 +151,7 @@ if (( DOTS )); then
                 case "$phase" in
                     deps) prompt="Run dependencies? This may use the package manager, network, and install packages. [y/N] " ;;
                     fonts) prompt="Run fonts? This uses the network and downloads font archives. [y/N] " ;;
-                    services) prompt="Run services? This uses sudo, configures keyd, and prepares WireGuard for boot when /etc/wireguard/wg0.conf exists. [y/N] " ;;
+                    services) prompt="Run services? This uses sudo and prepares WireGuard for boot when /etc/wireguard/wg0.conf exists. [y/N] " ;;
                     containers) prompt="Run containers? This uses sudo and installs Docker Engine with root-equivalent group access. [y/N] " ;;
                     postgres) prompt="Run postgres? This uses sudo, pulls the postgres image and runs a local container published only on 127.0.0.1:5432 with the default postgres user and password. [y/N] " ;;
                     timezone) prompt="Run timezone? This sets the system time zone to America/Puerto_Rico and may require sudo. [y/N] " ;;

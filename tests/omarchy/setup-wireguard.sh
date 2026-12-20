@@ -35,7 +35,6 @@ args=()
 for arg in "$@"; do
   case "$arg" in
     /etc/wireguard/wg0.conf) arg="${WG_TEST_ROOT:?}/etc/wireguard/wg0.conf" ;;
-    /etc/keyd/default.conf*) arg="${WG_TEST_ROOT:?}/etc/keyd/default.conf${arg#/etc/keyd/default.conf}" ;;
     /etc/systemd/system/wg-quick@wg0.service.d) arg="${WG_TEST_ROOT:?}/etc/systemd/system/wg-quick@wg0.service.d" ;;
     /etc/systemd/system/wg-quick@wg0.service.d/90-networkmanager-connectivity.conf)
       arg="${WG_TEST_ROOT:?}/etc/systemd/system/wg-quick@wg0.service.d/90-networkmanager-connectivity.conf"
@@ -76,8 +75,6 @@ case "$1" in
     if [[ " $* " == *' wg-quick@wg0.service '* ]]; then
       [[ " $* " != *' --now '* ]] || { printf 'WireGuard enable --now is forbidden\n' >&2; exit 91; }
       touch "${WG_SYSTEM_STATE:?}/wg-quick@wg0.service.enabled"
-    elif [[ " $* " == *' keyd '* ]]; then
-      touch "${WG_SYSTEM_STATE:?}/keyd.enabled" "${WG_SYSTEM_STATE:?}/keyd.active"
     else
       printf 'unexpected unit: %s\n' "$*" >&2
       exit 92
@@ -102,17 +99,12 @@ for tool in wg wg-quick resolvconf nmcli timeout; do
 printf '$tool %s\\n' "\$*" >>"\${WG_CALL_LOG:?}"
 EOF
 done
-cat >"$BIN/keyd" <<'EOF'
-#!/usr/bin/env bash
-printf 'keyd %s\\n' "$*" >>"${WG_CALL_LOG:?}"
-[[ "$1" == reload ]]
-EOF
 chmod +x "$BIN"/*
 
 new_case() {
   WG_TEST_ROOT="$TEST_TMP_DIR/$1"
   WG_SYSTEM_STATE="$SYSTEM_STATE/$1"
-  mkdir -p "$WG_TEST_ROOT/etc/keyd" "$WG_SYSTEM_STATE"
+  mkdir -p "$WG_TEST_ROOT" "$WG_SYSTEM_STATE"
   export WG_TEST_ROOT WG_SYSTEM_STATE
 }
 
@@ -257,7 +249,7 @@ printf 'private-key-content-must-not-change\n' >"$WG_TEST_ROOT/etc/wireguard/wg0
 chmod 644 "$WG_TEST_ROOT/etc/wireguard/wg0.conf"
 : >"$CALL_LOG"
 capture_setup
-assert_output 0 $'[setup-services] Recorded service state: keyd enabled=0 active=0\n[setup-services] Installing keyd configuration before changing services\n[setup-services] Enabling keyd\n[setup-services] Reloading keyd configuration\n[setup-services] Services configured successfully; no previous keyd configuration required a backup\n[setup-services-wireguard] Installing the non-secret WireGuard systemd drop-in\n[setup-services-wireguard] Enabling wg-quick@wg0.service for boot without starting the VPN\n[setup-services-wireguard] WireGuard boot configuration completed successfully\n' ''
+assert_output 0 $'[setup-services-wireguard] Installing the non-secret WireGuard systemd drop-in\n[setup-services-wireguard] Enabling wg-quick@wg0.service for boot without starting the VPN\n[setup-services-wireguard] WireGuard boot configuration completed successfully\n' ''
 [[ "$(<"$WG_TEST_ROOT/etc/wireguard/wg0.conf")" == 'private-key-content-must-not-change' ]] || fail "wg0.conf content changed"
 [[ "$(stat -c '%a' "$WG_TEST_ROOT/etc/wireguard/wg0.conf")" == 600 ]] || fail "wg0.conf was not secured to mode 0600"
 [[ "$(<"$CALL_LOG")" == *"chown root:root -- $WG_TEST_ROOT/etc/wireguard/wg0.conf"* ]] || fail "wg0.conf root ownership was not enforced"

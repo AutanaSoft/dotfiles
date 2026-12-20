@@ -122,7 +122,7 @@ The boot connectivity check and retry policy apply to `wg0` only.
 
 Manage PostgreSQL and Redis instances through Omarchy Docker DB, independently of this repository. The Omarchy profile
 does not install, initialize, configure, or start native database servers; `./setup --profile omarchy --services`
-manages only keyd.
+manages only the WireGuard boot unit.
 
 Removing packages from the profile does not uninstall servers already on a machine. Before retiring native PostgreSQL or
 Valkey, inventory their databases and dependencies, create and verify backups, and establish a recovery path. Stop and

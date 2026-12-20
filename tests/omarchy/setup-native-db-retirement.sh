@@ -25,10 +25,10 @@ no_native_dependencies() {
   status=$?
   set -e
   [[ "$status" -eq 0 && ! -s "$TEST_STDERR" ]] &&
-    [[ "$output" == *keyd* && "$output" != *postgresql* && "$output" != *valkey* ]]
+    [[ "$output" != *keyd* && "$output" != *postgresql* && "$output" != *valkey* ]]
 }
 
-only_keyd_services() {
+only_wireguard_services() {
   local root="$TEST_TMP_DIR/services" status
   mkdir -p "$root/omarchy/utils/bash"
   export RETIREMENT_LOG="$TEST_TMP_DIR/service-calls"
@@ -43,26 +43,26 @@ only_keyd_services() {
   status=$?
   set -e
   [[ "$status" -eq 0 && ! -s "$TEST_STDOUT" && ! -s "$TEST_STDERR" ]] &&
-    [[ "$(<"$RETIREMENT_LOG")" == $'setup-services-input --dry-run --non-interactive\nsetup-services-wireguard --dry-run --non-interactive' ]]
+    [[ "$(<"$RETIREMENT_LOG")" == $'setup-services-wireguard --dry-run --non-interactive' ]]
 }
 
-keyd_only_help_and_prompt() {
+wireguard_only_help_and_prompt() {
   local help prompt status
   set +e
   help="$("$ROOT_DIR/setup" --help 2>"$TEST_STDERR")"
   status=$?
   set -e
   [[ "$status" -eq 0 && ! -s "$TEST_STDERR" ]] || return 1
-  [[ "$help" == *keyd* && "$help" == *WireGuard* && "$help" != *PostgreSQL* && "$help" != *Valkey* ]] || return 1
+  [[ "$help" != *keyd* && "$help" == *WireGuard* && "$help" != *PostgreSQL* && "$help" != *Valkey* ]] || return 1
   set +e
   prompt="$(script -q -e -c "$ROOT_DIR/setup --profile omarchy --dots --dry-run" /dev/null <<< $'n\nn\nn\n' 2>"$TEST_STDERR")"
   status=$?
   set -e
   [[ "$status" -eq 0 && ! -s "$TEST_STDERR" ]] &&
-    [[ "$prompt" == *keyd* && "$prompt" == *WireGuard* && "$prompt" != *PostgreSQL* && "$prompt" != *Valkey* && "$prompt" != *'[setup-services-input]'* ]]
+    [[ "$prompt" != *keyd* && "$prompt" == *WireGuard* && "$prompt" != *PostgreSQL* && "$prompt" != *Valkey* && "$prompt" != *'[setup-services-input]'* ]]
 }
 
-check 'Omarchy dependencies exclude native databases and retain keyd' no_native_dependencies
-check 'Omarchy services dispatch only keyd with flags' only_keyd_services
-check 'Omarchy help and declined consent describe only keyd' keyd_only_help_and_prompt
+check 'Omarchy dependencies exclude native databases and keyd' no_native_dependencies
+check 'Omarchy services dispatch only WireGuard with flags' only_wireguard_services
+check 'Omarchy help and declined consent describe only WireGuard' wireguard_only_help_and_prompt
 [[ "$failures" -eq 0 ]]

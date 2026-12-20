@@ -9,6 +9,5 @@ package	hunspell
 package	hunspell-en_us
 package	hunspell-es_any
 package	trash-cli
-package	keyd
 package	discord
 package	anydesk-bin
