@@ -52,8 +52,11 @@ wireguard_only_help_and_prompt() {
   help="$("$ROOT_DIR/setup" --help 2>"$TEST_STDERR")"
   status=$?
   set -e
-  [[ "$status" -eq 0 && ! -s "$TEST_STDERR" ]] || return 1
-  [[ "$help" != *keyd* && "$help" == *WireGuard* && "$help" != *PostgreSQL* && "$help" != *Valkey* ]] || return 1
+  [[ "$status" -eq 0 && ! -s "$TEST_STDERR" && "$help" == *'Omarchy services:'* ]] || return 1
+  # Fedora WSL2 phases legitimately name PostgreSQL in the shared help, so check only the Omarchy block.
+  local services_help="${help#*Omarchy services:}"
+  services_help="${services_help%%$'\n\n'*}"
+  [[ "$services_help" != *keyd* && "$services_help" == *WireGuard* && "$services_help" != *PostgreSQL* && "$services_help" != *Valkey* ]] || return 1
   set +e
   prompt="$(script -q -e -c "$ROOT_DIR/setup --profile omarchy --dots --dry-run" /dev/null <<< $'n\nn\nn\n' 2>"$TEST_STDERR")"
   status=$?

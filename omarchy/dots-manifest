@@ -24,8 +24,6 @@ file	omarchy/home/config/nvim/lua/config/keymaps.lua	.config/nvim/lua/config/key
 file	omarchy/home/config/nvim/lua/config/options.lua	.config/nvim/lua/config/options.lua
 file	omarchy/home/config/nvim/lua/plugins/completion.lua	.config/nvim/lua/plugins/completion.lua
 file	omarchy/home/config/nvim/lua/plugins/editorconfig.lua	.config/nvim/lua/plugins/editorconfig.lua
-file	omarchy/home/config/nvim/lua/plugins/opencode.lua	.config/nvim/lua/plugins/opencode.lua
-file	omarchy/home/config/nvim/lua/plugins/render-markdown.lua	.config/nvim/lua/plugins/render-markdown.lua
 file	omarchy/home/config/nvim/lua/plugins/snacks-paths.lua	.config/nvim/lua/plugins/snacks-paths.lua
 file	omarchy/home/config/nvim/spell/custom.utf-8.add	.config/nvim/spell/custom.utf-8.add
 

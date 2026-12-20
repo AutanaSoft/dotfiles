@@ -29,7 +29,7 @@ assert_status 2 "$SETUP" --profile omarchy --dots --dots-only --dry-run
 assert_status 2 "$SETUP" --profile omarchy --no-validate --dry-run
 assert_status 2 "$SETUP" --profile omarchy --locale --dry-run
 help_output="$("$SETUP" --help)"
-[[ "$help_output" == *"--locale"*"Install the Fedora WSL2 locale."* ]] || fail "shared help does not identify --locale as Fedora WSL2-only"
+[[ "$help_output" == *"--timezone"*"Set the Fedora WSL2 time zone."* && "$help_output" != *"--locale"* ]] || fail "shared help does not identify --timezone as Fedora WSL2-only"
 [[ "$help_output" != *"keyd"* && "$help_output" == *"WireGuard"* && "$help_output" == *"never starts or restarts the VPN"* ]] || fail "shared help does not explain Omarchy WireGuard boot behavior"
 [[ ! -e "$ROOT_DIR/omarchy/utils/bash/setup-locale" ]] || fail "obsolete Omarchy locale helper still exists"
 
